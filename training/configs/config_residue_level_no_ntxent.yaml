@@ -1,0 +1,44 @@
+# 消融实验：关闭 NT-Xent（仅 CE Loss）
+# 用于 3.2.2 Influence of Dual-Task Loss (NT-Xent) 对比实验
+# 与 config_residue_level.yaml 唯一区别：ntxent_weight: 0，输出到 checkpoints/cls_only_no_ntxent
+
+# 数据集配置
+dataset:
+  feature_dir: ../../data_set/feature-L
+  train_dataset_name: tr
+  train_label_file: ../../data_set/data/tr.csv
+  test_dataset_name: tst
+  test_label_file: ../../data_set/data/tst.csv
+
+# 模型配置（与 cls_only 一致）
+model_config:
+  input_dim_1: 1280
+  input_dim_2: 1024
+  input_dim_3: 1024
+  d_plm: 256
+  num_heads_transformer: 4
+  num_layers_transformers: 2
+  n_classes: 2
+  drop: 0.5
+  max_seq_len: 512
+
+# 训练配置：仅交叉熵，不加入对比学习 Loss（λ=0）
+trainer_config:
+  batch_size: 16
+  epochs: 100
+  lr: 0.00005
+  weight_decay: 0.05
+  loss_fn: 'ce'
+  ntxent_weight: 0    # λ=0：只保留 L_CE，关掉 NT-Xent
+  ntxent_temperature: 0.5
+  k_fold: 5
+  num_workers: 0
+  grad_accum: 1
+  grad_clip: 1.0
+  threshold: 0.5
+  output_path: checkpoints/cls_only_no_ntxent
+  optimizer_scheduler:
+    step_size: 20
+    gamma: 0.5
+
+seed: 42

@@ -1,0 +1,27 @@
+model_config:
+  d_plm: 256
+  drop: 0.5
+  input_dim_1: 1280
+  input_dim_2: 1024
+  input_dim_3: 1024
+  max_seq_len: 512
+  n_classes: 2
+  num_heads_transformer: 4
+  num_layers_transformers: 2
+trainer_config:
+  batch_size: 16
+  epochs: 100
+  grad_accum: 1
+  grad_clip: 1.0
+  k_fold: 5
+  loss_fn: ce
+  lr: 5.0e-05
+  ntxent_temperature: 0.5
+  ntxent_weight: 0.7
+  num_workers: 0
+  optimizer_scheduler:
+    gamma: 0.5
+    step_size: 20
+  output_path: C:\Users\Guo\Desktop\MVP-DBP\training\checkpoints\cls_only
+  threshold: 0.5
+  weight_decay: 0.05

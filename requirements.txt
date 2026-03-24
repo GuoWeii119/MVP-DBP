@@ -1,0 +1,12 @@
+# Train + evaluate
+numpy
+pandas
+torch
+PyYAML
+pytorch-lightning
+scikit-learn
+
+# Feature extraction (ESM2 / ProtBert / ProtT5)
+transformers
+biopython
+sentencepiece

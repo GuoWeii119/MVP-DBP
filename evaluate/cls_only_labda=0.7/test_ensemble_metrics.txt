@@ -1,0 +1,13 @@
+Lambda 0.7 - 5-Fold Ensemble (avg prob) on test set
+val_acc: 0.8547297297297297
+val_precision: 0.8523489932885906
+val_recall: 0.8581081081081081
+val_f1: 0.8552188552188552
+val_mcc: 0.7094756547606031
+val_spec: 0.8513513512938276
+val_auc: 0.898146457268079
+val_auprc: 0.8993845894071619
+tp: 127
+tn: 126
+fp: 22
+fn: 21
